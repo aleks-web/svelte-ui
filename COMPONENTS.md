@@ -224,7 +224,7 @@ Important optional props:
 - Interaction: `onRowClick?`, `rowLabel?`.
 - Loading and scrolling: `loadingSpinnerSize?`, `topFade?`, `bottomFade?` and fade heights.
 
-Column fields: required `id`, `title`; optional `kind: 'data' | 'actions'`, `actionPlacement: 'start' | 'end'`, `width`, `align`, classes, sort settings, `resizable`, `hideable`, min/max width and `value(row)`. Action columns can be placed at either edge and resized when explicitly enabled. In fit mode the final visible data column consumes free space so the header background reaches the table edge.
+Column fields: required `id`, `title`; optional `kind: 'data' | 'actions'`, `actionPlacement: 'start' | 'end'`, `width`, `align`, classes, sort settings, `resizable`, `hideable`, min/max width and `value(row)`. Action columns can be placed at either edge and resized when explicitly enabled. The resize handle of the last visible column stays inside the table, including resizable action columns. It does not add horizontal overflow to fitted or empty tables; horizontal scrolling remains available when the table or its contents exceed the viewport. In fit mode the final visible data column consumes free space so the header background reaches the table edge.
 
 ```svelte
 <script lang="ts">

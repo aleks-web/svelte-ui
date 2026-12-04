@@ -64,15 +64,21 @@ export const dataTableSortIconVariants = tv({
 });
 
 export const dataTableResizeHandleVariants = tv({
-	base: 'group absolute inset-y-0 -right-1 z-10 w-2 cursor-col-resize touch-none border-0 p-0 outline-none',
-	variants: { active: { true: 'bg-blue-600/10', false: 'bg-transparent' } },
-	defaultVariants: { active: false }
+	base: 'group absolute inset-y-0 z-10 w-2 cursor-col-resize touch-none border-0 p-0 outline-none',
+	variants: {
+		active: { true: 'bg-blue-600/10', false: 'bg-transparent' },
+		lastColumn: { true: 'right-0', false: '-right-1' }
+	},
+	defaultVariants: { active: false, lastColumn: false }
 });
 
 export const dataTableResizeLineVariants = tv({
-	base: 'absolute inset-y-0 left-1/2 w-px -translate-x-1/2 transition-colors group-hover:bg-blue-500 group-focus-visible:bg-blue-600',
-	variants: { active: { true: 'bg-blue-600', false: 'bg-transparent' } },
-	defaultVariants: { active: false }
+	base: 'absolute inset-y-0 w-px transition-colors group-hover:bg-blue-500 group-focus-visible:bg-blue-600',
+	variants: {
+		active: { true: 'bg-blue-600', false: 'bg-transparent' },
+		lastColumn: { true: 'right-0', false: 'left-1/2 -translate-x-1/2' }
+	},
+	defaultVariants: { active: false, lastColumn: false }
 });
 
 export const dataTableRowVariants = tv({

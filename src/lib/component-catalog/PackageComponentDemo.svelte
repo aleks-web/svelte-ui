@@ -84,6 +84,10 @@
 		{ id: 'task', title: 'Задача', width: '1.5', value: (row) => row.task },
 		{ id: 'status', title: 'Состояние', width: '1', value: (row) => row.status }
 	];
+	const edgeResizeColumns: DataTableColumn<DemoRow>[] = [
+		{ id: 'task', title: 'Задача', value: (row) => row.task },
+		{ id: 'actions', title: 'Действия', kind: 'actions', resizable: true, width: '10rem' }
+	];
 	const messages: ChatMessageListItem[] = [
 		{ id: 'demo-1', sender: { type: 'customer', displayName: 'Анна Смирнова' }, text: 'Добрый день! Посмотрите, пожалуйста, задачу.', createdAt: new Date(Date.now() - 180_000) },
 		{ id: 'demo-2', sender: { type: 'staff', displayName: 'Вы' }, text: 'Да, уже проверяю.', createdAt: new Date() }
@@ -124,6 +128,13 @@
 		<div class="flex flex-wrap items-center gap-2"><CopyLinkButton value="https://manager.example/tasks?overlay=task%3A4711" onCopied={() => toast.success('Ссылка скопирована')} /><CopyLinkButton iconOnly value="https://manager.example/projects/218" /></div>
 	{:else if name === 'DataTable'}
 		<DataTable {rows} {columns} rowKey={(row) => row.id} ariaLabel="Демонстрационная таблица" storageKey="component-catalog:data-table" columnSettings />
+		<div class="mt-6 grid min-w-0 gap-3">
+			<p class="text-sm text-slate-600">Крайняя колонка изменяет ширину. Прокрутка появляется, когда содержимое действительно выходит за границы таблицы.</p>
+			{#snippet edgeActions(row: DemoRow)}<Button variant="secondary" size="xs" onclick={() => toast.info(`Задача ${row.id}`)}>Открыть</Button>{/snippet}
+			<DataTable rows={rows.slice(0, 1)} columns={edgeResizeColumns} rowKey={(row) => row.id}
+				ariaLabel="Изменяемая крайняя колонка" storageKey="component-catalog:data-table-edge"
+				minWidth="32rem" resizeMode="overflow" cells={{ actions: edgeActions }} columnSettings={false} />
+		</div>
 	{:else if name === 'DataTableColumnSettings'}
 		<DataTableColumnSettings items={columnItems} onReorder={(items) => { columnItems = items; }} onVisibilityChange={toggleColumn} onReset={() => { columnItems = columnItems.map((item) => ({ ...item, visible: true })); }} />
 	{:else if name === 'EditLineText'}

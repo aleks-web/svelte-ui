@@ -176,6 +176,7 @@
 			(column) => column.kind === 'actions' || !hiddenColumnIdSet.has(column.id)
 		)
 	);
+	let lastVisibleColumnId = $derived(visibleColumns.at(-1)?.id);
 	let fillColumnId = $derived(
 		[...visibleColumns].reverse().find((column) => column.kind !== 'actions')?.id ??
 			visibleColumns.at(-1)?.id
@@ -1067,12 +1068,14 @@
 									{column.title}
 								{/if}
 								{#if showsResizeHandle(column)}
+									<!-- The outer handle stays inside the table so it cannot create scrollable overflow. -->
 									<!-- A focusable ARIA separator is an interactive resize widget. -->
 									<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 									<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 									<div
 										class={dataTableResizeHandleVariants({
-											active: resizingColumnId === column.id
+											active: resizingColumnId === column.id,
+											lastColumn: column.id === lastVisibleColumnId
 										})}
 										role="separator"
 										tabindex="0"
@@ -1090,7 +1093,8 @@
 										<span
 											aria-hidden="true"
 											class={dataTableResizeLineVariants({
-												active: resizingColumnId === column.id
+												active: resizingColumnId === column.id,
+												lastColumn: column.id === lastVisibleColumnId
 											})}
 										></span>
 									</div>
